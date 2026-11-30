@@ -1,0 +1,14 @@
+<svg width="275" height="265" viewBox="0 0 275 265" fill="none" xmlns="http://www.w3.org/2000/svg">
+<!-- The C1 mark, one colour (the site uses it as a CSS mask). Stroke 21.5312, cap radius 10.7656.
+     The tail starts ON the ring's centreline (x 107.656 = 66.25 + r 41.406): its round cap is a disc as wide as the
+     ring's stroke, centred in it, so it lies wholly inside the ring: no gap, no visible tail end, nothing in the hole.
+     No clip, and the box is 275 wide (not 265) so the arrowhead's right cap (to x 271.6) stays round. Ink spans
+     x 14.1-271.6, y 38.9-250.9. The extra 10 units sit on the right only; the hero CSS takes them back with a
+     negative margin, so the mark's size and place don't move. -->
+<g id="C1 mark" stroke="#F5F5F5" stroke-width="21.5312">
+<path id="ring" d="M107.656 198.75C107.656 221.618 89.118 240.156 66.25 240.156C43.382 240.156 24.8438 221.618 24.8438 198.75C24.8438 175.882 43.382 157.344 66.25 157.344C89.118 157.344 107.656 175.882 107.656 198.75Z"/>
+<path id="x" d="M74.5312 49.6875L97.3047 72.4609M97.3047 72.4609L120.078 95.2344M97.3047 72.4609L120.078 49.6875M97.3047 72.4609L74.5312 95.2344" stroke-linecap="round"/>
+<path id="cut" d="M107.656 198.75H182.188C212 198.75 227.734 177.219 227.734 149.062V103.516" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="arrowhead" d="M194.609 136.641L227.734 99.375L260.859 136.641" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>
