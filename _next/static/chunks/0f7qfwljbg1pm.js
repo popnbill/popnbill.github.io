@@ -326,9 +326,12 @@
       </div>
     </section>`:""}
 
-    <div class="slabs" role="group" aria-label="Category to shop for">
+    ${"pace"===e.board?"":'<div class="fa-cats-h"><span class="fa-inplay">In play</span></div>'}
+    <div class="fa-cats" role="group" aria-label="${"pace"===e.board?"What to shop for":"Categories in play: pick one to shop for"}">
       ${o.chips.map(e=>`
-        <button type="button" class="slab${e.k===n?"":" panel"}" data-sp="${z(e.k)}" aria-pressed="${e.k===n}">${z(e.k)}</button>`).join("")}
+        <button type="button" class="fa-cat${e.k===n?" on":""}" data-sp="${z(e.k)}" aria-pressed="${e.k===n}">
+          <b>${z(e.k)}</b><span>${z(e.need)}</span>
+        </button>`).join("")}
     </div>
     <div class="cp-band fa-need">
       <p>${z(o.chips.find(e=>e.k===n)?.verdict||o.intro)} ${ej(t,"fa-key","Why this category, and how to read the list")}</p>
