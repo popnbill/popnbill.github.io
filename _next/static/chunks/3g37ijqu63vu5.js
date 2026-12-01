@@ -151,8 +151,7 @@
           <b>${z(t.name)} ${h}</b>
           <span>${z(t.line)} \xb7 ${z(t.tag)}</span>
           <span class="rs-when${eF(t.team)?" on":""}">${function(e,t,a=""){let o=P(e);if("out"===a&&o.length)return`No game today, so he sits tonight \xb7 back ${z(u(c(o[0].tip,s)))} ${o[0].home?"vs":"@"} ${z(o[0].opp)}`;let n=e=>`${e.home?"vs":"@"} ${e.opp}`,i=eP(e);return i?new Date(i.tip).getTime()>new Date(T).getTime()?`<strong class="rs-today">Today</strong> ${z(n(i))} \xb7 ${z(y(i.tip,t,{ref:!0,verb:"tips"}))}${"in"===a?' · <strong class="rs-today">starts tonight only</strong>':""}`:`<strong class="rs-today">Today</strong> ${z(n(i))} \xb7 tipped off ${z(y(i.tip,t,{ref:!0}))}`:o.length?`No game today \xb7 next ${z(u(c(o[0].tip,s)))} ${z(n(o[0]))}`:"No games left this week"}(t.team,i.tz,eT.in.has(t.name)?"in":eT.out.has(t.name)?"out":"")}</span>
-        </span>
-        <span class="slab${t.gp>=3?"":" panel"}">${t.gp}G</span>`:'<span class="rs-nm"><b>Empty</b></span>';return`
+        </span>`:'<span class="rs-nm"><b>Empty</b></span>';return`
     <div class="rs-row${o}${r}${t?"":" empty"}">
       <button type="button" class="rs-slot rs-${d}" ${p}>
         <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v14M3.5 14.5 7 18l3.5-3.5M17 20V6M13.5 9.5 17 6l3.5 3.5"/></svg>
