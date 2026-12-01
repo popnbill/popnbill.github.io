@@ -259,11 +259,15 @@
                       ${s?`data-meta="${eo(s.cost,s.impact)}"`:""}>Run it</button></div>`}).join(""):'<p class="foot">Nothing saved. A move you save sits here until you run it or the week ends.</p>'}
         </div>`:""}
       </div>
-    </div>`}(eY,M)),eJ("market",function(e,t){let a=e.tracker?`
-    <div class="slabs fa-views" role="group" aria-label="Free agents view">
-      <button type="button" class="slab${"adds"===t.faView?"":" panel"}" data-faview="adds" aria-pressed="${"adds"===t.faView}">Best adds</button>
-      <button type="button" class="slab${"tracker"===t.faView?"":" panel"}" data-faview="tracker" aria-pressed="${"tracker"===t.faView}">Tracker</button>
-    </div>`:"",s=`${X(`${z(e.league.platform)} waivers \xb7 ${e.league.moves} adds left`,"Free agent market")}${a}`;if(e.tracker&&"tracker"===t.faView){let a,o,n,i,r,l,d,c,p;return s+(a=e.tracker,o=eT(e,t),i=(n=function(e){let t=[...e.tracker?.players??[]];for(let a of e.specialist.options)t.some(e=>e.name===a.name)||t.push({name:a.name,team:a.team||"",elig:[],status:"fa",line:`${a.stat} \xb7 ${a.own}`,news:`Free agent \xb7 ${a.cost}.`,at:"",cost:a.cost,worth:a.impact||""});return t}(e)).filter(a=>eS(e,t,a.name)),r=n.filter(a=>!eS(e,t,a.name)&&"rostered"!==a.status&&a.elig.some(e=>o.includes(e))),l=e.queue[0],d={fa:"Free agent",waivers:"Waivers",rostered:"Rostered"},c=a=>{let s,o=a.elig.length?` <em class="rs-elig">${a.elig.map(e=>`<i class="rs-${ew(e)}">${z(e)}</i>`).join("/")}</em>`:"",n="waivers"===a.status&&a.until?` Clears ${z(w(a.until,t.tz))}.`:"",i="rostered"===a.status?"":(s=a.name,t.ran[`fa-${s}`]||l&&l.fa===s&&t.ran[l.id])?'<div class="rs"><span class="slab">Claimed</span></div>':`<div class="rs">
+    </div>`}(eY,M)),eJ("market",function(e,t){let a=(e,a,s,o="")=>`
+      <button type="button" class="fa-seg-b${t.faView===e?" on":""}" data-faview="${e}" aria-pressed="${t.faView===e}">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${a}</svg>
+        <span>${s}</span>${o}
+      </button>`,s=e.tracker?`
+    <div class="fa-seg" role="group" aria-label="Free agents view">
+      ${a("adds",'<circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/>',"Best adds")}
+      ${a("tracker",'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/><path d="M12 12l5.6-5.6"/>',"Tracker",t.pushed?"":'<i class="fa-seg-n" aria-label="1 new alert">1</i>')}
+    </div>`:"",o=`${X(`${z(e.league.platform)} waivers \xb7 ${e.league.moves} adds left`,"Free agent market")}${s}`;if(e.tracker&&"tracker"===t.faView){let a,s,n,i,r,l,d,c,p;return o+(a=e.tracker,s=eT(e,t),i=(n=function(e){let t=[...e.tracker?.players??[]];for(let a of e.specialist.options)t.some(e=>e.name===a.name)||t.push({name:a.name,team:a.team||"",elig:[],status:"fa",line:`${a.stat} \xb7 ${a.own}`,news:`Free agent \xb7 ${a.cost}.`,at:"",cost:a.cost,worth:a.impact||""});return t}(e)).filter(a=>eS(e,t,a.name)),r=n.filter(a=>!eS(e,t,a.name)&&"rostered"!==a.status&&a.elig.some(e=>s.includes(e))),l=e.queue[0],d={fa:"Free agent",waivers:"Waivers",rostered:"Rostered"},c=a=>{let s,o=a.elig.length?` <em class="rs-elig">${a.elig.map(e=>`<i class="rs-${ew(e)}">${z(e)}</i>`).join("/")}</em>`:"",n="waivers"===a.status&&a.until?` Clears ${z(w(a.until,t.tz))}.`:"",i="rostered"===a.status?"":(s=a.name,t.ran[`fa-${s}`]||l&&l.fa===s&&t.ran[l.id])?'<div class="rs"><span class="slab">Claimed</span></div>':`<div class="rs">
           <button type="button" class="btn pri grow move" data-run="fa-${z(a.name)}" data-label="${"waivers"===a.status?"Claim":"Add"} ${z(a.name)}"
                   data-meta="${eo(a.cost||"1 waiver claim",a.worth||"depth")}" data-team="${z(a.team)}">Run it</button>
           ${es(t,`fa-${a.name}`)}
@@ -281,53 +285,53 @@
         </div>
         <p class="trk-news"><span class="trk-st st-${a.status}">${d[a.status]}</span>${z(a.news)}${n}${a.at?` <i>${z(f(a.at,T,t.tz))}</i>`:""}</p>
         ${r?i:""}
-      </div>`},p=a.needs.filter(e=>o.includes(e.pos)),`
+      </div>`},p=a.needs.filter(e=>s.includes(e.pos)),`
     <div class="cp-band trk-live">
       <p class="trk-on"><i class="trk-dot" aria-hidden="true"></i>Watching your league around the clock ${eB(t,"watch","How the tracker works")}</p>
       ${eP(t,"watch",`Last check ${f(a.checked,T,t.tz)}. You get an alert when a starred player is dropped, put on waivers or claimed, and when a free agent fills one of your needs. Unstar a player to stop his alerts.`)}
     </div>
 
-    ${ee(`Your needs ${eB(t,"needs","Why these positions")}`,o.length?`${o.length} position${1===o.length?"":"s"}`:"None set")}
+    ${ee(`Your needs ${eB(t,"needs","Why these positions")}`,s.length?`${s.length} position${1===s.length?"":"s"}`:"None set")}
     ${eP(t,"needs",[...p.map(e=>e.why),"The positions you’re short of. You get an alert when a free agent who plays one of them is dropped or comes off waivers."].join(" "))}
     <div class="slabs trk-needs">
-      ${o.map(e=>`<span class="slab">${z(e)}</span>`).join("")}
-      <button type="button" class="slab panel" data-needs>${o.length?"Edit":"Add a need"}</button>
+      ${s.map(e=>`<span class="slab">${z(e)}</span>`).join("")}
+      <button type="button" class="slab panel" data-needs>${s.length?"Edit":"Add a need"}</button>
     </div>
 
-    ${o.length?`
+    ${s.length?`
     ${ee("Fits your needs","Free agents and waivers")}
-    ${r.length?`<div class="fa-list">${r.map(c).join("")}</div>`:`<p class="cp-band foot">Nobody available plays ${z(o.join(" or "))} right now. You get an alert the moment someone does.</p>`}`:""}
+    ${r.length?`<div class="fa-list">${r.map(c).join("")}</div>`:`<p class="cp-band foot">Nobody available plays ${z(s.join(" or "))} right now. You get an alert the moment someone does.</p>`}`:""}
 
     ${ee("Starred",i.length?`${i.length} player${1===i.length?"":"s"}`:"")}
     ${i.length?`<div class="fa-list">${i.map(c).join("")}</div>`:'<p class="cp-band foot">Star a player, here or in Best adds, to follow him.</p>'}
 
-    <div class="trk-foot"><button type="button" class="btn sec" data-pushdemo>See what an alert looks like</button></div>`)}let o=e.specialist,n=t.spCat||o.picked,i=K(e,t),r=o.options.map(e=>({o:e,s:(e=>{let t=R(e.stat,e.team?L(e.team).length:E(e.gp));if(!t)return{cat:"",gain:0,from:"",to:""};let a=i.rows.find(e=>e.k===t[0]);if(!a)return{cat:t[0],gain:0,from:"",to:""};let s=E(a.mineNow)+t[1],o=E(a.theirs),n=a.dir>0?s-o:o-s,r=.5>Math.abs(n)?"t":n>0?"w":"l",l=("w"===r?1:.5*("t"===r))-("w"===a.state?1:.5*("t"===a.state));return{cat:t[0],gain:l,from:a.state,to:r}})(e)})).sort((e,t)=>t.s.gain-e.s.gain),l=t.fa||r[0]?.o.name,d=r.find(e=>e.o.name===l)||r[0],c=e.queue[0],p=e=>"l"===e?"trailing":"t"===e?"a toss-up":"leading",h=o.strip?{was:o.strip.from,now:o.strip.to,unit:o.strip.unit,gain:o.strip.gain,line:o.strip.line}:d?{was:i.record,now:`${i.w+ +(d.s.gain>=1)}–${i.l-(d.s.gain>0)}–${i.tie+ +(d.s.gain>0&&d.s.gain<1)}`,unit:"",gain:d.s.gain>=1?"+1 cat":d.s.gain>0?"Tie":"No flip",line:`${eb(d.s.cat)} go from ${p(d.s.from)} to ${p(d.s.to)}.`}:null;return`
-    ${s}
+    <div class="trk-foot"><button type="button" class="btn sec" data-pushdemo>See what an alert looks like</button></div>`)}let n=e.specialist,i=t.spCat||n.picked,r=K(e,t),l=n.options.map(e=>({o:e,s:(e=>{let t=R(e.stat,e.team?L(e.team).length:E(e.gp));if(!t)return{cat:"",gain:0,from:"",to:""};let a=r.rows.find(e=>e.k===t[0]);if(!a)return{cat:t[0],gain:0,from:"",to:""};let s=E(a.mineNow)+t[1],o=E(a.theirs),n=a.dir>0?s-o:o-s,i=.5>Math.abs(n)?"t":n>0?"w":"l",l=("w"===i?1:.5*("t"===i))-("w"===a.state?1:.5*("t"===a.state));return{cat:t[0],gain:l,from:a.state,to:i}})(e)})).sort((e,t)=>t.s.gain-e.s.gain),d=t.fa||l[0]?.o.name,c=l.find(e=>e.o.name===d)||l[0],p=e.queue[0],h=e=>"l"===e?"trailing":"t"===e?"a toss-up":"leading",u=n.strip?{was:n.strip.from,now:n.strip.to,unit:n.strip.unit,gain:n.strip.gain,line:n.strip.line}:c?{was:r.record,now:`${r.w+ +(c.s.gain>=1)}–${r.l-(c.s.gain>0)}–${r.tie+ +(c.s.gain>0&&c.s.gain<1)}`,unit:"",gain:c.s.gain>=1?"+1 cat":c.s.gain>0?"Tie":"No flip",line:`${eb(c.s.cat)} go from ${h(c.s.from)} to ${h(c.s.to)}.`}:null;return`
+    ${o}
 
-    ${d&&h?`
+    ${c&&u?`
     <section class="fa-sim">
-      <div class="bug-h"><span>If you add ${z(d.o.name)}</span></div>
+      <div class="bug-h"><span>If you add ${z(c.o.name)}</span></div>
       <div class="fa-sim-p">
         <div class="fa-sim-b">
-          <span class="was">${z(h.was)}</span>
+          <span class="was">${z(u.was)}</span>
           <span class="arw" aria-hidden="true">→</span>
-          <span class="now">${z(h.now)}</span>
-          ${h.unit?`<span class="micro">${z(h.unit)}</span>`:""}
-          <span class="slab${"+1 cat"===h.gain?" won":""}">${z(h.gain)}</span>
+          <span class="now">${z(u.now)}</span>
+          ${u.unit?`<span class="micro">${z(u.unit)}</span>`:""}
+          <span class="slab${"+1 cat"===u.gain?" won":""}">${z(u.gain)}</span>
         </div>
-        <p>${z(h.line)}</p>
-        <p class="fa-meta">${z(d.o.cost)} \xb7 ${z(d.o.own)} \xb7 ${z(d.o.team?V(d.o.team):d.o.gp)}</p>
+        <p>${z(u.line)}</p>
+        <p class="fa-meta">${z(c.o.cost)} \xb7 ${z(c.o.own)} \xb7 ${z(c.o.team?V(c.o.team):c.o.gp)}</p>
       </div>
     </section>`:""}
 
     <div class="slabs" role="group" aria-label="Category to shop for">
-      ${o.chips.map(e=>`
-        <button type="button" class="slab${e.k===n?"":" panel"}" data-sp="${z(e.k)}" aria-pressed="${e.k===n}">${z(e.k)}</button>`).join("")}
+      ${n.chips.map(e=>`
+        <button type="button" class="slab${e.k===i?"":" panel"}" data-sp="${z(e.k)}" aria-pressed="${e.k===i}">${z(e.k)}</button>`).join("")}
     </div>
-    <p class="cp-band fa-need">${z(o.chips.find(e=>e.k===n)?.verdict||o.intro)}</p>
+    <p class="cp-band fa-need">${z(n.chips.find(e=>e.k===i)?.verdict||n.intro)}</p>
 
     <div class="fa-list">
-      ${r.map(a=>{let s,{o}=a,n=o.name===l,[i,r]=(e=>{if(e.o.impact){let[t,...a]=e.o.impact.split(" ");return[t,a.join(" ")]}return[e.s.gain>=1?"+1":e.s.gain>0?"Tie":"0","cat"]})(a);return`
+      ${l.map(a=>{let s,{o}=a,n=o.name===d,[i,r]=(e=>{if(e.o.impact){let[t,...a]=e.o.impact.split(" ");return[t,a.join(" ")]}return[e.s.gain>=1?"+1":e.s.gain>0?"Tie":"0","cat"]})(a);return`
         <div class="fa-row ${n?"on":""}">
           <div class="fa-top">
             <button type="button" class="fa-head" data-fa="${z(o.name)}" aria-expanded="${n}">
@@ -346,7 +350,7 @@
                 <div class="fact panel"><span>Costs</span><b>${z(o.cost)}</b></div>
                 <div class="fact panel"><span>Minutes</span><b>${z(o.mins)}</b></div>
               </div>
-              ${(s=o.name,t.ran[`fa-${s}`]||c&&c.fa===s&&t.ran[c.id])?`
+              ${(s=o.name,t.ran[`fa-${s}`]||p&&p.fa===s&&t.ran[p.id])?`
               <div class="rs"><span class="slab">Claimed</span></div>`:`
               <div class="rs">
                 <button type="button" class="btn pri grow move" data-run="fa-${z(o.name)}" data-label="Add ${z(o.name)}"
@@ -359,7 +363,7 @@
 
     <div class="cp-band">
       ${"pace"===e.board?"":'<p class="foot fa-key"><b>+1 cat</b> the add wins you one more category this week. <b>Tie</b> it draws one level.</p>'}
-      <p class="foot">${z(o.compare)}</p>
+      <p class="foot">${z(n.compare)}</p>
     </div>`}(eY,M)),eJ("coach",(r=eY,l=M,eq=[(eH=(r.cats??[]).filter(e=>"l"===e.state))[0]?`Can I still win ${eH[0].k}?`:"How does the week finish?","Who should I start tonight?",r.queue[0]?"What does that move cost me?":"Anything urgent today?"],eK=r.queue[0],`
     ${X("Reads your roster, matchup and the wire","Assistant","",!1)}
 
@@ -400,7 +404,7 @@
         </div>`:""}
       <div class="micro ip-h">Who to start</div>
       <ul class="ip-list">${a.play.start.map(e=>`<li>${z(e)}</li>`).join("")}</ul>
-      <div class="rs"><button type="button" class="btn sec" data-closesheet>Close</button></div>`)}(m.dataset.inplay);if(a.closest("[data-resetlineup]")){M.seats=null,M.moving=null,eu(!0);return}let g=a.closest("[data-fa]");if(g){M.fa=g.dataset.fa,eu(!0);return}let w=a.closest("[data-faview]");if(w){M.faView=w.dataset.faview,M.trk=null,eu(!0);let e=N[M.coach].tracker?.alert;"tracker"===M.faView&&e&&!M.pushed&&(M.pushed=!0,r=setTimeout(()=>eG(e),1400));return}let v=a.closest("[data-star]");if(v){let e=v.dataset.star,t=!eS(N[M.coach],M,e);M.stars[e]=t,eu(!0),ej(t?`Starred \xb7 ${e}`:`Unstarred \xb7 ${e}`,t?"You get an alert when he’s dropped, put on waivers or claimed.":"No more alerts about him.");return}let f=a.closest("[data-trk]");if(f){let e=f.dataset.trk;M.trk=M.trk===e?null:e,eu(!0);return}if(a.closest("[data-needs]")){let e,t;return void(t=eT(e=N[M.coach],M),eL(`
+      <div class="rs"><button type="button" class="btn sec" data-closesheet>Close</button></div>`)}(m.dataset.inplay);if(a.closest("[data-resetlineup]")){M.seats=null,M.moving=null,eu(!0);return}let g=a.closest("[data-fa]");if(g){M.fa=g.dataset.fa,eu(!0);return}let w=a.closest("[data-faview]");if(w){M.faView=w.dataset.faview,M.trk=null;let e=N[M.coach].tracker?.alert,t="tracker"===M.faView&&!!e&&!M.pushed;t&&(M.pushed=!0),eu(!0),t&&(r=setTimeout(()=>eG(e),1400));return}let v=a.closest("[data-star]");if(v){let e=v.dataset.star,t=!eS(N[M.coach],M,e);M.stars[e]=t,eu(!0),ej(t?`Starred \xb7 ${e}`:`Unstarred \xb7 ${e}`,t?"You get an alert when he’s dropped, put on waivers or claimed.":"No more alerts about him.");return}let f=a.closest("[data-trk]");if(f){let e=f.dataset.trk;M.trk=M.trk===e?null:e,eu(!0);return}if(a.closest("[data-needs]")){let e,t;return void(t=eT(e=N[M.coach],M),eL(`
       <h3>Your needs</h3>
       <p class="sub">The positions you’re short of. You get an alert when a free agent who plays one of them is dropped or comes off waivers.</p>
       <div class="slabs nd-pos" role="group" aria-label="Positions">
