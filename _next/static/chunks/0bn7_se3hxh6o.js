@@ -307,21 +307,21 @@
     ${X("Starred",`${i.length} player${1===i.length?"":"s"}`)}
     <div class="fa-list">${i.map(h).join("")}</div>`:""}
 
-    <div class="trk-foot"><button type="button" class="btn sec" data-pushdemo>See what an alert looks like</button></div>`)}let o=e.specialist,n=t.spCat||o.picked,r=K(e,t),i=o.options.map(e=>({o:e,s:(e=>{let t=D(e.stat,e.team?P(e.team).length:E(e.gp));if(!t)return{cat:"",gain:0,from:"",to:""};let a=r.rows.find(e=>e.k===t[0]);if(!a)return{cat:t[0],gain:0,from:"",to:""};let s=E(a.mineNow)+t[1],o=E(a.theirs),n=a.dir>0?s-o:o-s,i=.5>Math.abs(n)?"t":n>0?"w":"l",l=("w"===i?1:.5*("t"===i))-("w"===a.state?1:.5*("t"===a.state));return{cat:t[0],gain:l,from:a.state,to:i}})(e)})).sort((e,t)=>t.s.gain-e.s.gain),l=t.fa||i[0]?.o.name,d=i.find(e=>e.o.name===l)||i[0],c=e.queue[0],p=e=>"l"===e?"trailing":"t"===e?"a toss-up":"leading",h=o.strip?{was:o.strip.from,now:o.strip.to,unit:o.strip.unit,gain:o.strip.gain,line:o.strip.line}:d?{was:r.record,now:`${r.w+ +(d.s.gain>=1)}–${r.l-(d.s.gain>0)}–${r.tie+ +(d.s.gain>0&&d.s.gain<1)}`,unit:"",gain:d.s.gain>=1?"+1 cat":d.s.gain>0?"Tie":"No flip",line:`${eB(d.s.cat)} go from ${p(d.s.from)} to ${p(d.s.to)}.`}:null;return`
+    <div class="trk-foot"><button type="button" class="btn sec" data-pushdemo>See what an alert looks like</button></div>`)}let o=e.specialist,n=t.spCat||o.picked,r=K(e,t),i=o.options.map(e=>({o:e,s:(e=>{let t=D(e.stat,e.team?P(e.team).length:E(e.gp));if(!t)return{cat:"",gain:0,from:"",to:""};let a=r.rows.find(e=>e.k===t[0]);if(!a)return{cat:t[0],gain:0,from:"",to:""};let s=E(a.mineNow)+t[1],o=E(a.theirs),n=a.dir>0?s-o:o-s,i=.5>Math.abs(n)?"t":n>0?"w":"l",l=("w"===i?1:.5*("t"===i))-("w"===a.state?1:.5*("t"===a.state));return{cat:t[0],gain:l,from:a.state,to:i}})(e)})).sort((e,t)=>t.s.gain-e.s.gain),l=t.fa||i[0]?.o.name,d=i.find(e=>e.o.name===l)||i[0],c=o.chips.find(e=>e.k===n),p="pace"===e.board?c?.tone==="go"?i:[]:i.filter(e=>e.s.cat===n),h=e.queue[0],u=e=>"l"===e?"trailing":"t"===e?"a toss-up":"leading",m=o.strip?{was:o.strip.from,now:o.strip.to,unit:o.strip.unit,gain:o.strip.gain,line:o.strip.line}:d?{was:r.record,now:`${r.w+ +(d.s.gain>=1)}–${r.l-(d.s.gain>0)}–${r.tie+ +(d.s.gain>0&&d.s.gain<1)}`,unit:"",gain:d.s.gain>=1?"+1 cat":d.s.gain>0?"Tie":"No flip",line:`${eB(d.s.cat)} go from ${u(d.s.from)} to ${u(d.s.to)}.`}:null;return`
     ${s}
 
-    ${d&&h?`
+    ${d&&m?`
     <section class="fa-sim">
       <div class="bug-h"><span>If you add ${z(d.o.name)}</span></div>
       <div class="fa-sim-p">
         <div class="fa-sim-b">
-          <span class="was">${z(h.was)}</span>
+          <span class="was">${z(m.was)}</span>
           <span class="arw" aria-hidden="true">→</span>
-          <span class="now">${z(h.now)}</span>
-          ${h.unit?`<span class="micro">${z(h.unit)}</span>`:""}
-          <span class="slab${"+1 cat"===h.gain?" won":""}">${z(h.gain)}</span>
+          <span class="now">${z(m.now)}</span>
+          ${m.unit?`<span class="micro">${z(m.unit)}</span>`:""}
+          <span class="slab${"+1 cat"===m.gain?" won":""}">${z(m.gain)}</span>
         </div>
-        <p>${z(h.line)}</p>
+        <p>${z(m.line)}</p>
         <p class="fa-meta">${z(d.o.cost)} \xb7 ${z(d.o.own)} \xb7 ${z(d.o.team?U(d.o.team):d.o.gp)}</p>
       </div>
     </section>`:""}
@@ -334,12 +334,13 @@
         </button>`).join("")}
     </div>
     <div class="cp-band fa-need">
-      <p>${z(o.chips.find(e=>e.k===n)?.verdict||o.intro)} ${ej(t,"fa-key","Why this category, and how to read the list")}</p>
-      ${eG(t,"fa-key",`<p>${z(o.compare)}</p>${"pace"===e.board?"":"<p><b>+1 cat</b> the add wins you one more category this week. <b>Tie</b> it draws one level.</p>"}`)}
+      <p>${z(c?.verdict||o.intro)} ${p.length?ej(t,"fa-key","Why this category, and how to read the list"):""}</p>
+      ${!p.length?"":eG(t,"fa-key",`<p>${z(o.compare)}</p>${"pace"===e.board?"":"<p><b>+1 cat</b> the add wins you one more category this week. <b>Tie</b> it draws one level.</p>"}`)}
     </div>
 
+    ${p.length?`
     <div class="fa-list">
-      ${i.map(a=>{let s,{o}=a,n=o.name===l,[r,i]=(e=>{if(e.o.impact){let[t,...a]=e.o.impact.split(" ");return[t,a.join(" ")]}return[e.s.gain>=1?"+1":e.s.gain>0?"Tie":"0","cat"]})(a);return`
+      ${p.map(a=>{let s,{o}=a,n=o.name===l,[r,i]=(e=>{if(e.o.impact){let[t,...a]=e.o.impact.split(" ");return[t,a.join(" ")]}return[e.s.gain>=1?"+1":e.s.gain>0?"Tie":"0","cat"]})(a);return`
         <div class="fa-row ${n?"on":""}">
           <div class="fa-top">
             <button type="button" class="fa-head" data-fa="${z(o.name)}" aria-expanded="${n}">
@@ -355,7 +356,7 @@
           ${n?`
             <div class="fa-body">
               ${eG(t,`fa-${o.name}`,`<p>${z(o.why)}</p><p><b>Costs</b> ${z(o.cost)} \xb7 <b>Minutes</b> ${z(o.mins)}</p>`)}
-              ${(s=o.name,t.ran[`fa-${s}`]||c&&c.fa===s&&t.ran[c.id])?`
+              ${(s=o.name,t.ran[`fa-${s}`]||h&&h.fa===s&&t.ran[h.id])?`
               <div class="rs"><span class="slab">Claimed</span></div>`:`
               <div class="rs">
                 <button type="button" class="btn pri grow move" data-run="fa-${z(o.name)}" data-label="Add ${z(o.name)}"
@@ -364,7 +365,7 @@
               </div>`}
             </div>`:""}
         </div>`}).join("")}
-    </div>`}(e_,M)),e0("coach",(i=e_,l=M,eY=[(ez=(i.cats??[]).filter(e=>"l"===e.state))[0]?`Can I still win ${ez[0].k}?`:"How does the week finish?","Who should I start tonight?",i.queue[0]?"What does that move cost me?":"Anything urgent today?"],eU=i.queue[0],eV=!i.idle||eU&&l.ran[eU.id]||Object.keys(l.ran).some(e=>e.startsWith("chat"))?"":`<div class="msg coach alert"><div class="bub"><span class="micro">Roster alert</span>${z(i.idle.say)}</div></div>`,`
+    </div>`:""}`}(e_,M)),e0("coach",(i=e_,l=M,eY=[(ez=(i.cats??[]).filter(e=>"l"===e.state))[0]?`Can I still win ${ez[0].k}?`:"How does the week finish?","Who should I start tonight?",i.queue[0]?"What does that move cost me?":"Anything urgent today?"],eU=i.queue[0],eV=!i.idle||eU&&l.ran[eU.id]||Object.keys(l.ran).some(e=>e.startsWith("chat"))?"":`<div class="msg coach alert"><div class="bub"><span class="micro">Roster alert</span>${z(i.idle.say)}</div></div>`,`
     ${Q("Reads your roster, matchup and the wire","Assistant","",!1)}
 
     <div class="chat">
