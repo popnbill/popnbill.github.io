@@ -201,7 +201,7 @@
       <span>Moving <b>${K(r.moving)}</b>: tap a lit position to swap.</span>
       <button type="button" class="slab panel" data-pick="${K(r.moving)}">Cancel</button>
     </div>`:"",eU=eg?ex(n,r,em,{reset:!0}):eN(n,`<button type="button" class="vs-more rs-catsbtn" data-rscats aria-expanded="${r.rsCats}">${r.rsCats?"Hide categories ▴":"Show categories ▾"}</button>`,`${em.touched||r.rsCats?eM(n,em,!0):""}${r.rsCats?`<div class="rs-cats">${eF(em)}</div>`:""}`),`
-    ${Z(`${K(n.league.platform)} \xb7 ${K(n.league.name)}`,"Roster",`<button type="button" class="slab" data-coachpick>${K(n.leagueLabel)}</button>`)}
+    ${Z(`${K(n.league.platform)} \xb7 ${K(n.league.name)}`,"Roster",`<span class="slab hm-fmt" title="League format">${K(n.leagueLabel)}</span>`)}
 
     ${eU}
 
